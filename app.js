@@ -5,19 +5,30 @@ btn.addEventListener('click', function () {
     heading.innerHTML = 'hellllllllll'
 })
 
+
+let btn1 = document.getElementById('btn1')
+let btn2 = document.getElementById('btn2')
 let parentList = document.getElementById('parentList')
 let parentContainer = document.getElementById('parentContainer')
 let listBtn = document.getElementById("listBtn")
 listBtn.addEventListener('click', function () {
-    parentContainer.style.display ='block'
-    listBtn.innerHTML='list disappear';
-    listBtn.id= 'disappear'
+    if(parentContainer.style.display == 'none'){
+        parentContainer.style.display = 'block'
+        listBtn.innerHTML = 'Hide List'
+    }
+    else{
+        parentContainer.style.display = 'none'
+        listBtn.innerHTML = 'Show List' 
+    }
 
 })
-let disappear = document.getElementById('disappear')
-disappear.addEventListener('click', function(){
-    parentContainer.style.display = 'none'
-    disappear.innerHTML='Show list';
-    disappear.id= 'listBtn'
+let li = document.getElementsByTagName('li')
+btn1.addEventListener('click', function() {
+    // console.log(li)
+    let newList = prompt("Enter a List Item")
+    parentList.innerHTML += `<li> ${newList}</li>`
+    console.log('working ...')
 })
-console.log(parentList)
+btn2.addEventListener('click', function(){
+    parentList.innerHTML = ""
+})
